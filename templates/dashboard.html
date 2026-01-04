@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<br>
+
+
+{% if articles %}
+  <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">id</th>
+      <th scope="col">Başlık</th>
+      <th scope="col">Yazar</th>
+      <th scope="col">Yayın Tarihi</th>
+      <th scope="col">Düzenle</th>
+      <th scope="col">Sil</th>
+    </tr>
+  </thead>
+  
+    <tbody>
+  {% for article in articles  %}
+
+
+    <tr>
+      <th scope="row">{{article.id}}</th>
+      <td><a href="{% url 'article:detail' article.id %}">{{article.title}}</a></td>
+      <td>{{article.author}}</td>
+      <td>{{article.created_date}}</td>
+      <td><a href="{% url 'article:update' article.id %}" class="btn btn-success">Düzenle</a></td>
+      <td><a href="{% url 'article:delete' article.id %}" class="btn btn-danger">Sil</a></td>
+    </tr>
+
+
+
+ {% endfor %}
+  </tbody>
+  </table>  
+
+{% else %}   
+  <div class="alert alert-danger" >
+  Herhangi bir makaleniz bulunmamaktadır. 
+  </div>
+
+{% endif %}
+
+
+
+
+<a class="btn btn-primary" href="/articles/addarticle">Yeni Makale Oluştur</a>
+
+{% endblock content %}

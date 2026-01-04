@@ -1,0 +1,104 @@
+{% include "layout.html" %}
+
+{% block content %}
+
+
+ <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Post content-->
+                    <article>
+                        <!-- Post header-->
+                        <header class="mb-4">
+                            <!-- Post title-->
+                            <h1 class="fw-bolder mb-1">{{article.title}}</h1>
+                            <!-- Post meta content-->
+                            <div class="text-muted fst-italic mb-2">Posted on {{article.created_date}} by {{article.author}}</div>
+                            <hr>
+                            
+                        </header>
+                        <!-- Preview image figure-->
+                        {% if article.article_image %}
+                        <figure class="mb-4"><img class="img-fluid rounded" src="{{ article.article_image.url }}" alt="..." /></figure>
+                        {% endif %}
+                        <hr>
+                        <!-- Post content-->
+                        <section class="mb-5">
+                            {{article.content|safe}}
+                        </section>
+                    </article>
+                   
+                </div>
+
+                
+
+            </div>
+                
+                                    <!-- Comment Section -->
+                    <div class="container mt-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+
+                        <!-- Yorum Ekle -->
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-body">
+                            <h5 class="card-title mb-3">Yorum Yap</h5>
+
+                            <form method="post"  action="{% url 'article:comment' article.id %}">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                <input type="text" class="form-control" name="comment_author" placeholder="Adınız">
+                                </div>
+
+                                <div class="mb-3">
+                                <textarea class="form-control" name="comment_content" rows="4" placeholder="Yorumunuz"></textarea>
+                                </div>
+
+                                <button href="" type="submit" class="btn btn-primary">Gönder</button>
+                            </form>
+                            </div>
+                        </div>
+
+                        <!-- Yorumlar -->
+                        <h5 class="mb-3">Yorumlar</h5>
+
+                        {% if comments %}
+                        {% for comment in comments  %}
+                        <div class="card mb-3 shadow-sm">
+                            <div class="card-body">
+                            <h6 class="card-subtitle mb-1 text-muted">{{ comment.comment_author }}</h6>
+                            <p class="card-text mt-2">{{ comment.comment_content }}</p>
+                            <small class="text-muted">{{ comment.comment_date }}</small>
+                            </div>
+                        </div>
+                        
+                        
+                        {% endfor %}
+                        
+                        {% else %}
+                        
+                        <div class="alert alert-info">
+                            Henüz yorum yapılmamış. İlk yorumu siz yapın!
+                        </div>
+                        
+                        {% endif %}
+
+                        
+
+                        
+
+                    </div>
+
+                        </div>
+            </div>
+        </div>
+
+                  
+        
+    </div>
+
+
+
+
+
+{% endblock content %}
